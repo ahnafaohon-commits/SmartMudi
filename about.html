@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SDG 8 &amp; Architecture Roadmap — SmartMudi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="about" data-title="SDG 8 Impact & Architecture Roadmap" data-subtitle="Aethermind 2026 — Team The Digital Dokandars">
+  <div id="page-root">
+    <section class="card" style="margin-bottom:20px;">
+      <div class="card-body" style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
+        <div style="max-width:640px;">
+          <span class="badge badge-bright" style="margin-bottom:10px;">Aethermind 2026 · Daily Goods (FMCG) and Retail</span>
+          <h2 style="margin:0 0 8px;color:var(--forest-900);">SmartMudi — Empowering Neighborhood Mudi Dokans</h2>
+          <p style="margin:0;color:var(--text-secondary);font-size:0.92rem;">
+            Built by <strong>The Digital Dokandars</strong>, SmartMudi addresses manual stock tracking, unexpected stockouts, expiry losses, and opaque wholesale pricing for small grocery retailers across Bangladesh.
+          </p>
+        </div>
+        <div style="background:#fff;padding:14px 18px;border:1px solid var(--border-light);border-radius:12px;">
+          <img src="assets/smartmudi-logo.jpg" alt="SmartMudi Official Logo" style="max-width:210px;height:auto;display:block;">
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-3">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <h3>SDG 8 (Target 8.3) Impact</h3>
+            <p>Decent Work &amp; Economic Growth</p>
+          </div>
+        </div>
+        <div class="card-body" style="font-size:0.86rem;color:var(--text-secondary);">
+          Directly supports Target 8.3 by equipping micro- and small-sized grocery retailers (<em>Mudi Dokans</em>) in Bangladesh with accessible digital inventory and smarter restocking tools to formalize operations and grow sustainably.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <h3>How SmartMudi Delivers 8.3</h3>
+            <p>Measurable Micro-Enterprise Value</p>
+          </div>
+        </div>
+        <div class="card-body" style="font-size:0.86rem;color:var(--text-secondary);">
+          <strong>Higher Productivity:</strong> Replaces manual ledger guesswork.<br>
+          <strong>Fewer Stockouts:</strong> Timely low-stock &amp; refill alerts protect daily sales.<br>
+          <strong>Better Margins:</strong> Supplier price comparison supports sustainable growth.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <h3>Round 1 Scope Compliance</h3>
+            <p>Aethermind 2026 Rulebook Sec. 3.2 &amp; 5.3</p>
+          </div>
+        </div>
+        <div class="card-body" style="font-size:0.86rem;color:var(--text-secondary);">
+          This repository strictly contains only the <strong>static frontend prototype</strong> (HTML, CSS, JavaScript) and documentation prior to <strong>December 11, 2026 at 12:00 PM</strong>. No backend, database, live API, or AI/ML code is included in Round 1.
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title-wrap">
+          <h3>Planned Technology Stack (For Round 3 Build Phase: Dec 11–20, 2026)</h3>
+          <p>To be implemented only after Round 3 opens on December 11, 2026 at 12:00 PM</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Round 1 Status (Current)</th>
+              <th>Planned Round 3 Implementation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Frontend UI</strong></td>
+              <td><span class="badge badge-healthy">Implemented (Static)</span> HTML, CSS, Vanilla JS</td>
+              <td>Connected to live REST endpoints &amp; shopkeeper auth</td>
+            </tr>
+            <tr>
+              <td><strong>Backend API</strong></td>
+              <td><span class="badge badge-neutral">Deferred per Rule 5.3</span></td>
+              <td>Python FastAPI service for inventory, suppliers, and PO workflows</td>
+            </tr>
+            <tr>
+              <td><strong>Database</strong></td>
+              <td><span class="badge badge-neutral">Deferred per Rule 5.3</span> Browser session sample state only</td>
+              <td>PostgreSQL schema for SKUs, batches, sales ledger, and distributor quotes</td>
+            </tr>
+            <tr>
+              <td><strong>Smart Refill Forecasting</strong></td>
+              <td><span class="badge badge-neutral">Deferred per Rule 5.3</span> Static coverage-day formula on sample data</td>
+              <td>Python &amp; pandas time-series demand forecasting and safety-stock modeling</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

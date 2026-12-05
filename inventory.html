@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Management — SmartMudi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="inventory" data-title="Inventory Management" data-subtitle="Track shelf stock, batch expiry dates, and simulate quick sales">
+  <div id="page-root">
+    <section class="toolbar">
+      <div class="toolbar-group">
+        <div class="search-box">
+          <svg class="search-box-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="inv-search" class="input" placeholder="Search sample products...">
+        </div>
+        <select id="inv-category" class="select" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+          <option value="Rice & Grains">Rice &amp; Grains</option>
+          <option value="Cooking Oil">Cooking Oil</option>
+          <option value="Dairy & Beverages">Dairy &amp; Beverages</option>
+          <option value="Snacks & Biscuits">Snacks &amp; Biscuits</option>
+          <option value="Spices & Essentials">Spices &amp; Essentials</option>
+          <option value="Personal Care">Personal Care</option>
+        </select>
+        <select id="inv-status" class="select" aria-label="Filter by stock status">
+          <option value="all">All Statuses</option>
+          <option value="Critical">Critical</option>
+          <option value="Low Stock">Low Stock</option>
+          <option value="Healthy">In Stock</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-bright" id="open-add-product-btn">+ Add Sample Product</button>
+    </section>
+
+    <section class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Shelf Qty</th>
+              <th>Status</th>
+              <th>Retail Price</th>
+              <th>Expiry Date</th>
+              <th>Quick Adjust</th>
+            </tr>
+          </thead>
+          <tbody id="inventory-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="modal-overlay" id="add-product-modal" role="dialog" aria-modal="true" aria-labelledby="add-prod-title">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="add-prod-title">Add Sample Product (Browser Only)</h3>
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal>&times;</button>
+        </div>
+        <form id="add-product-form">
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="form-field full">
+                <label for="new-prod-name">Product Name</label>
+                <input id="new-prod-name" class="input" type="text" required placeholder="e.g., Diploma Full Cream Milk (500g)">
+              </div>
+              <div class="form-field">
+                <label for="new-prod-cat">Category</label>
+                <select id="new-prod-cat" class="select">
+                  <option value="Rice & Grains">Rice &amp; Grains</option>
+                  <option value="Cooking Oil">Cooking Oil</option>
+                  <option value="Dairy & Beverages">Dairy &amp; Beverages</option>
+                  <option value="Snacks & Biscuits">Snacks &amp; Biscuits</option>
+                  <option value="Spices & Essentials">Spices &amp; Essentials</option>
+                  <option value="Personal Care">Personal Care</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="new-prod-unit">Unit</label>
+                <input id="new-prod-unit" class="input" type="text" value="pack" required>
+              </div>
+              <div class="form-field">
+                <label for="new-prod-stock">Opening Sample Stock</label>
+                <input id="new-prod-stock" class="input" type="number" min="0" value="8" required>
+              </div>
+              <div class="form-field">
+                <label for="new-prod-reorder">Reorder Threshold</label>
+                <input id="new-prod-reorder" class="input" type="number" min="1" value="10" required>
+              </div>
+              <div class="form-field">
+                <label for="new-prod-price">Retail Price (BDT ৳)</label>
+                <input id="new-prod-price" class="input" type="number" min="1" value="420" required>
+              </div>
+              <div class="form-field">
+                <label for="new-prod-expiry">Batch Expiry Date</label>
+                <input id="new-prod-expiry" class="input" type="date" value="2027-05-15" required>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+            <button type="submit" class="btn btn-bright">Save to Browser Session</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

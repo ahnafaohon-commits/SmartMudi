@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Low Stock &amp; Expiry Alerts — SmartMudi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="alerts" data-title="Low Stock & Expiry Alerts" data-subtitle="Prevent lost sales from stockouts and shelf waste from expired batches">
+  <div id="page-root">
+    <section class="toolbar">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-alert-tab="all">All Alerts</button>
+        <button type="button" class="tab-btn" data-alert-tab="low-stock">Low Stock Alerts</button>
+        <button type="button" class="tab-btn" data-alert-tab="expiry">Product Expiry Alerts</button>
+      </div>
+      <span class="badge badge-critical" id="alerts-summary-pill">Loading...</span>
+    </section>
+
+    <section class="alert-list" id="alerts-feed"></section>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

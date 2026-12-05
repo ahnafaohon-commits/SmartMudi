@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — SmartMudi | Stock Smart. Buy Better. Grow Faster.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="overview" data-title="Overview Dashboard">
+  <div id="page-root">
+    <section class="bento-grid">
+      <!-- Left Main Column (KPIs + Sales Report Chart + Smart Refill Table) -->
+      <div class="bento-col">
+        <div class="kpi-grid-3" id="overview-kpis"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <h3>Sales &amp; Restock Report (Sample Data)</h3>
+              <p>Hover bars to inspect daily sample retail sales &amp; wholesale spend</p>
+            </div>
+            <a href="analytics.html" class="btn btn-outline btn-sm">Full Analytics</a>
+          </div>
+          <div class="card-body tight-top">
+            <div class="chart-headline-row">
+              <div>
+                <div class="chart-big-num" id="overview-sales-total">৳119,100</div>
+                <div class="chart-sub-metric">Average Daily <strong id="overview-sales-avg">৳17,014</strong> · Sample 7-day window</div>
+              </div>
+              <div class="chart-legend">
+                <span><span class="legend-dot" style="background:var(--forest-800);"></span>Sales</span>
+                <span><span class="legend-dot" style="background:var(--bright-400);"></span>Restock</span>
+              </div>
+            </div>
+            <div class="chart-wrap-rel" id="overview-chart-wrap">
+              <div id="overview-chart"></div>
+              <div class="chart-tooltip" id="overview-chart-tooltip"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <h3>Smart Refill Radar — Priority Recommendations</h3>
+              <p>Simulated purchase suggestions from sample stock levels &amp; illustrative supplier quotes</p>
+            </div>
+            <a href="refill-radar.html" class="btn btn-primary btn-sm">Open Full Radar &rarr;</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Sample Stock</th>
+                  <th>Refill Qty</th>
+                  <th>Best Sample Supplier</th>
+                  <th>Status / Action</th>
+                </tr>
+              </thead>
+              <tbody id="overview-radar-list"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Bento Column (Top Categories Bubbles + Stock Readiness Gauge + Inventory Mix) -->
+      <div class="bento-col">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <h3>Top Categories</h3>
+              <p>Sample 7-day grocery aisle mix</p>
+            </div>
+            <span class="badge badge-neutral">Sample Week</span>
+          </div>
+          <div class="card-body tight-top">
+            <div class="bubble-stage" id="overview-bubbles"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <h3>Stock Readiness</h3>
+              <p>Share of SKUs safely above reorder point</p>
+            </div>
+            <a href="alerts.html" class="btn btn-outline btn-sm">Alerts</a>
+          </div>
+          <div class="card-body tight-top">
+            <div class="gauge-wrap" id="overview-gauge"></div>
+            <div class="mini-stat-pair" id="overview-gauge-stats"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <h3>Inventory Valuation</h3>
+              <p>Live browser sample status counts</p>
+            </div>
+            <a href="inventory.html" class="btn btn-outline btn-sm">Manage &rarr;</a>
+          </div>
+          <div class="card-body tight-top">
+            <div class="valuation-grid" id="overview-valuation"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

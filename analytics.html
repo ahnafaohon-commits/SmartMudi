@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Analytics — SmartMudi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="analytics" data-title="Sales Analytics" data-subtitle="Sample revenue trends, category mix, and fast-moving grocery items">
+  <div id="page-root">
+    <section class="toolbar">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-period="7d">Last 7 Days (Sample)</button>
+        <button type="button" class="tab-btn" data-period="30d">Last 30 Days (Sample)</button>
+      </div>
+      <span class="badge badge-forest">Sample Retail Telemetry · Round 1 Prototype</span>
+    </section>
+
+    <section class="kpi-grid" id="analytics-kpis"></section>
+
+    <section class="grid-main-aside">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <h3>Sales vs. Restock Spend (Sample Data)</h3>
+            <p>Dark green: sample retail sales · Bright green: sample wholesale spend</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="chart-container" id="analytics-chart"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <h3>Category Revenue Share</h3>
+            <p>Estimated contribution across Mudi Dokan aisles</p>
+          </div>
+        </div>
+        <div class="card-body" id="analytics-categories"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title-wrap">
+          <h3>Top Fast-Moving Sample Products</h3>
+          <p>Products driving daily footfall and repeat basket value</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Est. Units Sold</th>
+              <th>Est. Retail Revenue</th>
+            </tr>
+          </thead>
+          <tbody id="analytics-top-products"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

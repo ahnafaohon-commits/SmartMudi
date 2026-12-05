@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Refill Radar — SmartMudi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="radar" data-title="Smart Refill Radar" data-subtitle="Signature Feature — Simulated Restocking & Supplier Optimizer (Round 1 Sample Logic)">
+  <div id="page-root">
+    <section class="radar-controls">
+      <div class="slider-group">
+        <div>
+          <div style="font-size:0.86rem;font-weight:700;color:var(--forest-900);">Target Stock Coverage Window</div>
+          <div style="font-size:0.76rem;color:var(--text-muted);">Drag slider to dynamically recalculate sample refill quantities</div>
+        </div>
+        <input type="range" id="coverage-slider" class="range-slider" min="5" max="21" step="1" value="10" aria-label="Target coverage days">
+        <span class="badge badge-bright" id="coverage-days-value">10 days</span>
+      </div>
+
+      <div class="toolbar-group">
+        <button type="button" class="btn btn-primary btn-sm" id="queue-all-urgent-btn">Queue All Urgent</button>
+        <a href="restock.html" class="btn btn-outline btn-sm">View Draft Orders</a>
+      </div>
+    </section>
+
+    <section class="formula-callout" aria-label="Refill Calculation Formula">
+      <div class="formula-callout-main">
+        <span class="badge badge-forest">Formula (Sample Simulation)</span>
+        <span class="formula-code">Refill Qty = max(0, ceil(Avg Daily Sales &times; Target Coverage Days) &minus; Current Stock)</span>
+        <span class="formula-sep">&bull;</span>
+        <span class="formula-code">Est. Days Left = Current Stock &divide; Avg Daily Sales</span>
+      </div>
+      <div class="formula-note">
+        Round 1 uses deterministic sample calculations only. <strong>AI Demand Forecasting is planned for Round 3</strong> and is not currently implemented.
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header with-border">
+        <div class="card-title-wrap">
+          <h3>Recommended Purchase Plan (Illustrative Sample Data)</h3>
+          <p id="radar-summary-text">Calculating from sample inventory &amp; sample sales velocity...</p>
+        </div>
+        <span class="badge badge-forest">AI Demand Forecasting &ndash; Planned for Round 3</span>
+      </div>
+
+      <div class="radar-filter-bar">
+        <div class="tabs" role="tablist" aria-label="Urgency filter">
+          <button type="button" class="tab-btn active" data-radar-filter="all">All SKUs</button>
+          <button type="button" class="tab-btn" data-radar-filter="urgent">Critical / Low</button>
+          <button type="button" class="tab-btn" data-radar-filter="needs-refill">Needs Refill</button>
+        </div>
+
+        <div class="toolbar-group">
+          <div class="search-box">
+            <svg class="search-box-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="radar-search" class="input" placeholder="Search products...">
+          </div>
+          <select id="radar-category" class="select" aria-label="Filter by product category">
+            <option value="all">All Categories</option>
+            <option value="Rice & Grains">Rice &amp; Grains</option>
+            <option value="Cooking Oil">Cooking Oil</option>
+            <option value="Dairy & Beverages">Dairy &amp; Beverages</option>
+            <option value="Snacks & Biscuits">Snacks &amp; Biscuits</option>
+            <option value="Spices & Essentials">Spices &amp; Essentials</option>
+            <option value="Personal Care">Personal Care</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap radar-desktop-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Sample Stock</th>
+              <th>Avg Sales</th>
+              <th>Days Left</th>
+              <th>Refill Qty</th>
+              <th>Best Sample Supplier &amp; MOQ</th>
+              <th>Est. Cost</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="radar-table-body"></tbody>
+        </table>
+      </div>
+
+      <div class="radar-mobile-cards" id="radar-mobile-cards"></div>
+    </section>
+
+    <div class="modal-overlay" id="radar-supplier-modal" role="dialog" aria-modal="true" aria-labelledby="radar-sup-modal-title">
+      <div class="modal" style="max-width:640px;">
+        <div class="modal-header">
+          <h3 id="radar-sup-modal-title">Illustrative Supplier Comparison</h3>
+          <button type="button" class="btn btn-ghost btn-sm" data-close-radar-modal>&times;</button>
+        </div>
+        <div class="modal-body" id="radar-sup-modal-body"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-radar-modal>Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

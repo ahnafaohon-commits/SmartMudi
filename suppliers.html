@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supplier Price Comparison — SmartMudi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="suppliers" data-title="Supplier Price Comparison" data-subtitle="Compare illustrative wholesale offers across sample distributors">
+  <div id="page-root">
+    <section class="radar-controls">
+      <div class="toolbar-group">
+        <label for="supplier-product-select" style="font-size:0.88rem;font-weight:700;color:var(--forest-900);">Select Product to Compare:</label>
+        <select id="supplier-product-select" class="select" style="min-width:260px;"></select>
+      </div>
+      <span class="badge badge-warning">Illustrative Sample Prices Only — Not Live Verified Quotes</span>
+    </section>
+
+    <section class="supplier-grid" id="supplier-cards-grid" style="margin-bottom:22px;"></section>
+
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title-wrap">
+          <h3>Sample Savings Matrix Across Key Mudi Dokan SKUs</h3>
+          <p>Compares lowest listed sample supplier price against illustrative market wholesale average</p>
+        </div>
+        <a href="restock.html" class="btn btn-primary btn-sm">Go to Restock Cart</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Sample Market Avg</th>
+              <th>Best Listed Sample Offer</th>
+              <th>Illustrative Savings / Unit</th>
+            </tr>
+          </thead>
+          <tbody id="supplier-matrix-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
